@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Platform Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1b1b1f; --mute:#62626b; --line:#e4e2dc;
+  --meta:#1d5fd1; --meta-bg:#e8f0fe;
+  --google:#1a8a4a; --google-bg:#e5f4ea;
+  --tiktok:#d6245e; --tiktok-bg:#fde8ef;
+  --live:#1a8a4a; --test:#b26b00; --paused:#9a3b3b; --soon:#5b4bc4;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font-family:Fraunces,Georgia,serif;font-size:40px;line-height:1;margin:0;letter-spacing:-.5px}
+.sub{color:var(--mute);margin-top:6px;font-size:14px}
+.stamp{font-size:13px;color:var(--mute);text-align:right}
+.stamp b{color:var(--ink);font-variant-numeric:tabular-nums}
+h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:30px 0 12px}
+.leads{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.lead{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.lead .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.lead h3{margin:0;font-size:17px;line-height:1.35}
+.lead p{margin:0;font-size:14px;opacity:.88}
+.lead .us{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.lead a{color:#fff;opacity:.75;font-size:12.5px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.bar .lbl{font-size:12px;color:var(--mute);margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font:500 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.meta[aria-pressed="true"]{background:var(--meta);border-color:var(--meta)}
+.chip.google[aria-pressed="true"]{background:var(--google);border-color:var(--google)}
+.chip.tiktok[aria-pressed="true"]{background:var(--tiktok);border-color:var(--tiktok)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 6px}
+.count{margin-left:auto;font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.col h3{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.dot{width:10px;height:10px;border-radius:50%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;margin-bottom:12px}
+.card .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;font-size:12px}
+.tag{border-radius:6px;padding:2px 7px;font-weight:600;font-size:11.5px}
+.tag.type{background:#efeee9;color:#3d3d44}
+.tag.creative{background:#fff1d6;color:#7a4b00}
+.st{font-weight:600;font-size:11.5px}
+.st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px;background:currentColor}
+.st.Live{color:var(--live)} .st.Testing{color:var(--test)} .st.Paused{color:var(--paused)} .st.Upcoming{color:var(--soon)} .st.Reported{color:var(--test)}
+.date{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.card h4{margin:0 0 6px;font-size:15px;line-height:1.38}
+.card p{margin:0 0 8px;font-size:14px;color:#33333a}
+.card p b{font-variant-numeric:tabular-nums}
+.us{background:#f4f3ee;border-left:3px solid var(--ink);border-radius:6px;padding:7px 10px;font-size:13.5px;margin-bottom:8px}
+.col.meta .us{border-color:var(--meta)} .col.google .us{border-color:var(--google)} .col.tiktok .us{border-color:var(--tiktok)}
+.region{font-size:12px;color:var(--mute)}
+.src{font-size:12.5px}
+.src a{color:var(--mute)}
+.empty{color:var(--mute);font-size:13.5px;padding:8px 2px}
+.watch{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.watch div{display:grid;grid-template-columns:150px 90px 1fr;gap:12px;padding:11px 15px;border-top:1px solid var(--line);font-size:14px}
+.watch div:first-child{border-top:0}
+.watch .d{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.watch div{grid-template-columns:1fr}}
+footer{margin-top:34px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Ad Platform Daily</h1>
+    <div class="sub">Meta, Google and TikTok: ads and creative updates, written for media planning</div>
+  </div>
+  <div class="stamp" id="stamp"></div>
+</header>
+
+<h2>Three to know today</h2>
+<div class="leads" id="leads"></div>
+
+<div class="bar" id="bar">
+  <span class="lbl">Platform</span>
+  <button class="chip" data-f="p" data-v="all">All</button>
+  <button class="chip meta" data-f="p" data-v="meta">Meta</button>
+  <button class="chip google" data-f="p" data-v="google">Google</button>
+  <button class="chip tiktok" data-f="p" data-v="tiktok">TikTok</button>
+  <span class="sep"></span>
+  <span class="lbl">Type</span>
+  <button class="chip" data-f="t" data-v="all">All</button>
+  <button class="chip" data-f="t" data-v="Creative">Creative</button>
+  <button class="chip" data-f="t" data-v="Ads">Ads &amp; formats</button>
+  <button class="chip" data-f="t" data-v="Measurement">Measurement</button>
+  <button class="chip" data-f="t" data-v="Policy">Policy</button>
+  <button class="chip" data-f="t" data-v="SEO">Search &amp; SEO</button>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="cols" id="cols"></div>
+
+<h2>On the watch list</h2>
+<div class="watch" id="watch"></div>
+
+<footer>
+  Updated every morning (Dhaka time) from public sources: platform announcements, Search Engine Roundtable, PPC Land and trade press. Summaries are written fresh; open the source link for the full detail. "Region" notes whether a feature is confirmed for Bangladesh; most launches start in the US first, so always check availability inside your own Ads Manager.
+</footer>
+</div>
+
+<script>
+/* ===== DATA: the daily refresh edits EDITION, LEADS-flagged items, STORIES and WATCH only ===== */
+const EDITION = {date:"Monday 23 November 2026", refreshed:"09:16", window:"Updates from 28 Oct to 23 Nov 2026"};
+
+const STORIES = [
+/* ---------- META ---------- */
+{p:"meta",type:"Policy",status:"Reported",date:"19 Nov",
+ title:"EU court adviser says calling Facebook free can mislead, because users pay with data",
+ body:"In a German consumer case against Meta, an Advocate General at the EU Court of Justice advised that handing over personal data for ads counts as a cost, so a service funded that way should not simply be called free. The opinion is not binding and no ruling date is set.",
+ us:"No change for Bangladesh campaigns. For export ads aimed at EU shoppers, suggest avoiding the word free for any app sign-up or data-for-offer mechanic until the court rules.",
+ region:"European Union only",src:"PPC Land",url:"https://ppc.land/eu-court-adviser-says-free-facebook-costs-users-their-data/"},
+{p:"meta",type:"Ads",status:"Live",date:"16–17 Nov",
+ title:"Instagram creators can add Amazon affiliate links to Reels and posts (US)",
+ body:"US creators linked to the Amazon Influencer programme can now add shoppable Amazon links to Reels (up to <b>30</b>) and feed posts (up to <b>20</b>). Instagram takes no share of commissions and says in-post links get about <b>2x</b> the clicks of a link in bio.",
+ us:"No direct use in Bangladesh yet, but it shows where Instagram shopping is heading. Worth watching for a version that could link creator content to othoba.com product pages.",
+ region:"US only for now",src:"Retail Dive",url:"https://retaildive.com/news/instagram-creators-add-amazon-affiliate-links-reels-posts/874889"},
+{p:"meta",type:"Ads",status:"Reported",date:"17 Nov",lead:1,
+ title:"One ad can now carry up to five existing Page posts",
+ body:"Using the existing-posts option, advertisers can add up to <b>5</b> published posts to a single ad instead of <b>1</b>. Meta then shows each person the post it thinks they are most likely to engage with. Spotted in Ads Manager; Meta has not announced it formally.",
+ us:"Could save set-up time when boosting a brand page's best organic posts (for example Jhalmuri or Potata). Suggest checking the post-level results so the brand team can still see which post drove reach.",
+ region:"Not stated; check in your own Ads Manager",src:"PPC Land",url:"https://ppc.land/one-meta-ad-can-now-carry-up-to-5-existing-posts/"},
+{p:"meta",type:"Ads",status:"Live",date:"16 Nov",
+ title:"Manual placement choice is going away for Sales, Leads and App campaigns",
+ body:"Ad sets in Sales, Leads and App promotion campaigns are losing the option to pick placements by hand; the rollout is gradual. Awareness and Traffic campaigns keep manual placements. Account-level exclusions and placement value rules remain as the main controls.",
+ us:"Plans that promise placement-specific delivery (Reels only, for example) may need an Awareness or Traffic objective instead. Worth flagging to brand teams before the next plan sign-off.",
+ region:"Rolling out gradually; scope not stated",src:"Socially Aligned",url:"https://sociallyaligned.com/meta-ads-updates-november-2026/"},
+{p:"meta",type:"Measurement",status:"Reported",date:"12 Nov",
+ title:"Pixel now counts some conversions on the customer's own device",
+ body:"A new pixel setting, on by default for eligible pixels, measures conversions on the device itself. Meta says this can surface up to <b>15%</b> more attributed purchases.",
+ us:"Reported results can rise from 12 Nov with no change to the ad. When comparing November against October for any brand, flag this so a jump is not credited to new creative.",
+ region:"All pixel users (not shown on a public Meta page yet)",src:"Common Thread Co.",url:"https://commonthreadco.com/blogs/coachs-corner/meta-ads-changes-2026"},
+{p:"meta",type:"Policy",status:"Paused",date:"3–10 Nov",
+ title:"New ad terms, including the AI-creative liability clause, put on hold",
+ body:"Meta paused its updated Commercial and Self-serve Ad Terms that were due on <b>20 Nov</b>, after questions from EU and UK regulators and court orders in Brazil and Norway. No new date. The <b>March 2024</b> terms still apply.",
+ us:"Nothing to sign now. Keep a note of which AI-generated creatives each brand approved, since the clause may return.",
+ region:"Global",src:"Xcelerate Brands",url:"https://xceleratebrands.com/blogs/meta-ads-updates-2026-what-is-live-what-is-paused-and-what-to-check"},
+{p:"meta",type:"Creative",status:"Reported",date:"6 Nov",
+ title:"Meta can add website discounts to ads, even copied ads with promotions off",
+ body:"Meta may show offers it finds on a brand's website inside Facebook and Instagram ads, including duplicated ads where promotions were switched off. The real control sits in Commerce Manager, under Settings, then Offer merchandising, where <b>three</b> boxes can be unticked.",
+ us:"Suggest checking Commerce Manager on every catalogue-linked account (othoba, Vision, RFL Houseware) so no old or wrong price appears in an ad without the brand team's approval.",
+ region:"Not stated",src:"PPC Land",url:"https://ppc.land/meta-can-add-website-offers-to-copied-ads-even-with-promotions-turned-off/"},
+{p:"meta",type:"Ads",status:"Live",date:"4 Nov",
+ title:"Marketing API v27.0: a few defaults change quietly",
+ body:"Product showcase may switch on by itself for ads matched to a catalogue. New Sales ad sets that target a device or OS now also reach other mobile devices. Lookalike location settings no longer do anything; the ad set's location decides.",
+ us:"Relevant to the Ad Execution QA work: device-targeted sales ad sets may not match the plan. Worth a check on new builds.",
+ region:"Global",src:"Xcelerate Brands",url:"https://xceleratebrands.com/blogs/meta-ads-updates-2026-what-is-live-what-is-paused-and-what-to-check"},
+{p:"meta",type:"Creative",status:"Live",date:"2 Nov",
+ title:"Image Animation turns product photos into Reels-style video",
+ body:"Advantage+ Creative can now animate a static product photo into a short video for Reels, inside Ads Manager.",
+ us:"Useful for brands with good product photos and little video budget (Italiano, Caino Sofa, Kitchen Sink). Check every animated version against the real product before it runs.",
+ region:"Rolling out",src:"Common Thread Co.",url:"https://commonthreadco.com/blogs/coachs-corner/meta-ads-changes-2026"},
+{p:"meta",type:"Creative",status:"Live",date:"28 Oct",
+ title:"See results for each image, video and text inside one ad",
+ body:"Ads Manager now splits spend, CTR, cost per result and ROAS by individual creative asset for Advantage+, Flexible and Dynamic Creative ads. Find it under Breakdowns, then Creative, then Media.",
+ us:"Lets the team show brand teams which visual drove reach or sales without a third-party tool. Good input for monthly reports.",
+ region:"Global",src:"Common Thread Co.",url:"https://commonthreadco.com/blogs/coachs-corner/meta-just-unlocked-creative-level-reporting-in-ads-manager-what-ecommerce-brands-must-check-right-now"},
+
+/* ---------- GOOGLE ---------- */
+{p:"google",type:"Measurement",status:"Live",date:"21–22 Nov",
+ title:"A like, comment or share on a YouTube Shorts ad now counts as an engagement and a view",
+ body:"Google's help page now counts a tap on like, comment or share on a Shorts ad the same as <b>5 seconds</b> of viewing for engagements, and as a paid view in view-based campaigns. The start date was not given and Google has not said whether past data changes.",
+ us:"Shorts view and engagement numbers may rise with no change in real watching. When reporting YouTube cost per view to brand teams, suggest noting this so a lower cost is not read as better creative.",
+ region:"Not stated",src:"PPC Land",url:"https://ppc.land/google-lets-a-like-stand-in-for-5-seconds-of-viewing-in-shorts-conversions/"},
+{p:"google",type:"Policy",status:"Live",date:"17 Nov",
+ title:"Merchant Center: sales should not run longer than 30 days to get the sale badge",
+ body:"Google added a note that a sale price should not last more than <b>30 days</b> to count as a temporary reduction for sale labels in Shopping ads and free listings. The <b>5% to 90%</b> discount range stays the same.",
+ us:"Only matters where Shopping ads run, such as India among export markets. For long promotions, suggest restarting the sale period rather than leaving one price running for months.",
+ region:"13 Shopping markets incl. India, UK, US; not Bangladesh",src:"PPC Land",url:"https://ppc.land/merchant-center-sales-running-past-30-days-may-miss-googles-sale-badge/"},
+{p:"google",type:"Ads",status:"Live",date:"18 Nov",
+ title:"Demand Gen update: product feeds on YouTube, creator boosts and short-sale bidding help",
+ body:"Google's November Demand Gen release lets advertisers show catalogue products on YouTube, boost creator and affiliate videos inside Demand Gen campaigns, and use quicker checkout links. A new <b>seasonality adjustment</b> tells automated bidding to expect higher sales during a short promotion, then return to normal.",
+ us:"Worth trying the seasonality adjustment for short sale bursts such as othoba campaign days or a Vision promotion. Creator boosts could also give influencer videos paid reach on YouTube.",
+ region:"Not stated",src:"Google Ads and Commerce Blog",url:"https://blog.google/products/ads-commerce/demand-gen-drop-november-2026/"},
+{p:"google",type:"Ads",status:"Upcoming",date:"9–20 Nov",lead:1,
+ title:"Demand Gen: Display choice moves to ad groups from the week of 1 December",
+ body:"The setting that decides whether Demand Gen ads run on Display is moving from the campaign to each ad group. Google is updating existing campaigns, and ad groups set to Display only will be <b>paused</b> because they will have no valid channel left.",
+ us:"Suggest reviewing the channel settings on every live Demand Gen ad group before 1 Dec, especially YouTube and Display-heavy brand campaigns, so nothing stops delivering mid-flight.",
+ region:"Not stated (applies to all Demand Gen accounts)",src:"Brandon Mangan, Google Ads changes",url:"https://buttondown.com/brandonmangan/archive/google-ads-changes-nov-9-15-invalid-traffic-card/"},
+{p:"google",type:"Policy",status:"Live",date:"20 Nov",
+ title:"Clearer examples of what the sexual content ad policy allows and restricts",
+ body:"Google added about <b>300</b> words of examples to its sexual content policy, including a new section on sexual products. Everyday lingerie and non-sexual intimate wellness products are listed as allowed. Google says enforcement itself does not change.",
+ us:"A handy reference when a health or personal-care ad (for example StaySafe) gets flagged; the allowed examples can support an appeal.",
+ region:"Global",src:"Search Engine Roundtable",url:"https://www.seroundtable.com/google-expands-sexual-content-advertising-policy-42548.html"},
+{p:"google",type:"Creative",status:"Live",date:"19 Nov",
+ title:"Asset Studio can now make text, images and video together",
+ body:"Google added multimodal generation to Asset Studio, using its Gemini and Nano Banana models. Advertisers give a website link, a short brief and goals, and get on-brand text, images and videos for Google and YouTube campaigns in one workspace.",
+ us:"A quick way to draft extra YouTube and Display versions from an existing campaign idea. Suggest pairing it with the brand guidelines setting so outputs stay on brand.",
+ region:"Not stated",src:"PPC News Feed",url:"https://ppcnewsfeed.com/ppc-news/2026-11/multimodal-asset-generation-unveiled-for-asset-studio/"},
+{p:"google",type:"Ads",status:"Live",date:"18 Nov",
+ title:"Performance Max setup adds channel priority and promotion mode",
+ body:"PMax campaign setup now lets advertisers set which channels to favour and switch on promotion mode for sale periods.",
+ us:"More say over whether PMax money goes to YouTube, Search or Display. Useful for campaigns like othoba sales pushes.",
+ region:"Rolling out",src:"Search Engine Roundtable",url:"https://www.seroundtable.com/google-ads-pmax-setup-update-42561.html"},
+{p:"google",type:"Creative",status:"Live",date:"17 Nov",
+ title:"Brand guidelines can now hold visual rules",
+ body:"The brand guidelines setting adds visual guidelines, so automatically created assets follow a brand's look as well as its words.",
+ us:"Set colours and visual rules once per brand so Google's auto-made assets stay on brand.",
+ region:"Rolling out",src:"Search Engine Roundtable",url:"https://www.seroundtable.com/google-ads-brand-guidelines-add-visual-guidelines-42538.html"},
+{p:"google",type:"Measurement",status:"Live",date:"12 Nov",
+ title:"New card shows how much invalid traffic you did not pay for",
+ body:"Google Ads is rolling out an Invalid Traffic Overview card. For the first time it shows both the money saved by filtering bad clicks before billing and the <b>credits</b> Google gives back for bad traffic caught later.",
+ us:"A simple figure to add to monthly brand reports when brand teams ask about fake clicks. Suggest checking the card on large Search and Display accounts once it appears.",
+ region:"Rolling out; accounts and regions not stated",src:"Google Ads and Commerce Blog",url:"https://blog.google/products/ads-commerce/invalid-traffic-overview-google-ads/"},
+{p:"google",type:"SEO",status:"Live",date:"10 Nov",
+ title:"Google November 2026 core update is still rolling out",
+ body:"A broad core ranking update started on <b>10 Nov</b>. Google said the rollout may take up to <b>2 weeks</b>, so it could finish around 24 Nov; as of 22 Nov it had not been marked complete.",
+ us:"Hold off judging SEO changes on Regal, RFL Houseware and STL sites until the rollout ends.",
+ region:"Global",src:"Search Engine Roundtable",url:"https://www.seroundtable.com/google-november-2026-core-update-42504.html"},
+
+/* ---------- TIKTOK ---------- */
+{p:"tiktok",type:"Policy",status:"Reported",date:"19 Nov",lead:1,
+ title:"Some advertisers in Spain pause TikTok after a child-safety investigation",
+ body:"A Spanish media investigation reported harmful illegal content appearing next to ads from <b>21</b> brands. Several advertisers, including Santander, have paused TikTok in Spain, and Spanish prosecutors are investigating. TikTok says it removed the flagged content and is working with authorities.",
+ us:"No direct effect on Bangladesh campaigns so far, but brand teams may ask. Suggest confirming the brand safety (inventory filter) setting on each TikTok account and keeping a short note ready on the controls in use.",
+ region:"Spain; no other markets named",src:"Digiday",url:"https://digiday.com/media-buying/advertisers-suspend-tiktok-activity-in-response-to-spanish-csam-investigation/"},
+{p:"tiktok",type:"Ads",status:"Live",date:"19 Nov",
+ title:"Ads can now run right after Daily Mail and Metro videos on TikTok (UK)",
+ body:"Mail Metro Media became the first UK news publisher in TikTok Pulse Premiere. Brands can place ads directly after the publisher's TikTok videos without paying for custom branded content; TikTok and the publisher share the revenue.",
+ us:"Only relevant for UK export campaigns, where it offers a news-context placement for diaspora reach. Not a priority for Bangladesh plans.",
+ region:"UK only",src:"Press Gazette",url:"https://pressgazette.co.uk/news/tikok-will-serve-ads-alongside-mail-and-metro-videos-in-uk-first-deal-for-news-publisher/"},
+{p:"tiktok",type:"Creative",status:"Live",date:"9–16 Nov",
+ title:"Symphony AI videos now run to 30 seconds, and Seedance is open outside North America",
+ body:"TikTok's Symphony can now generate AI videos up to <b>30 seconds</b> (up from 15) and accept up to <b>50</b> reference images, clips and audio files (up from 9). Advertisers outside North America can buy BytePlus tokens to use the newer Dreamina Seedance models, and an updated API lets other tools plug in. TikTok also revamped its Brand Safety Center.",
+ us:"One of the few AI creative tools clearly open beyond the US, so Bangladesh accounts should qualify. Worth a small test for TikTok-native versions of existing brand videos.",
+ region:"Token access: outside North America",src:"ALM Corp",url:"https://almcorp.com/news/tiktok-symphony-ai-video-ads-update/"},
+{p:"tiktok",type:"Creative",status:"Live",date:"10 Nov",
+ title:"New Premier Creative Partner badge for agencies",
+ body:"TikTok added a Premier tier above its existing creative partner badge, earned through the TikTok One creator marketplace. No thresholds were published.",
+ us:"When choosing a TikTok creative or influencer agency, the Premier badge is a quick quality signal to ask about.",
+ region:"Not stated",src:"PPC Land",url:"https://ppc.land/youtube-swaps-skip-for-next-on-some-ads-as-amazon-puts-ads-inside-audible/"},
+{p:"tiktok",type:"Ads",status:"Live",date:"Nov",
+ title:"Smart+ upgraded: choose full, partial or manual control",
+ body:"Smart+ now lets advertisers pick full automation, partial automation or manual control for audience, budget, placements and catalogue.",
+ us:"Lets the team keep manual targeting for brand campaigns while automating sales campaigns.",
+ region:"Check in Ads Manager",src:"TikTok Business Center",url:"https://ads.tiktok.com/resources/"},
+{p:"tiktok",type:"Creative",status:"Live",date:"Nov",
+ title:"Smart+ can now optimise paid and organic videos together",
+ body:"Brands can add anchor links to organic videos and let Smart+ optimise across paid and organic content.",
+ us:"Good fit for brand pages that already post often, so strong organic videos can drive action too.",
+ region:"Check in Ads Manager",src:"TikTok Business Center",url:"https://ads.tiktok.com/resources/"},
+{p:"tiktok",type:"Policy",status:"Reported",date:"6 Nov",
+ title:"EU says TikTok's For You feed breaks its digital rules; fine of up to 6% possible",
+ body:"The European Commission's preliminary finding says TikTok did not do enough to stop its feed pulling users into harmful content loops, and wants design changes such as dropping viewing time as a ranking signal. A final decision could bring a fine of up to <b>6%</b> of global turnover. Paid ad delivery is not directly targeted.",
+ us:"No change for Bangladesh campaigns now. If organic reach rules shift in Europe, export campaigns there may need more paid support; worth keeping an eye on.",
+ region:"European Union",src:"PPC Land",url:"https://ppc.land/tiktok-faces-fine-of-up-to-6-over-for-you-feed-rabbit-holes/"},
+{p:"tiktok",type:"Ads",status:"Live",date:"3 Nov",
+ title:"Search Ads get ready-made keyword packs",
+ body:"TikTok's keyword suggestion tool now offers prebuilt bundles of brand and category keywords, refreshed <b>daily</b> using search volume, competition and cost per click. TikTok has not said how brand terms are picked.",
+ us:"A fast starting list for TikTok search campaigns in snacks or home products. Suggest reviewing brand packs so competitor or off-brand terms are not included.",
+ region:"Markets not disclosed",src:"AdTestBench",url:"https://adtestbench.com/news/tiktok-adds-ai-picked-creatives-and-keyword-packs-to-its-ads/"},
+{p:"tiktok",type:"Policy",status:"Live",date:"28 Oct",
+ title:"TikTok opens a Brand Safety Center and AI ad safety guide for Asia Pacific",
+ body:"At its APAC Responsible Media Forum, TikTok launched a Brand Safety Center, a brand protection playbook covering IP and counterfeit reporting, and an AI Safety Essentials guide for using generative AI in ads. Existing controls such as the inventory filter and category exclusion are explained in one place.",
+ us:"A useful reference after the Spain brand safety story. The IP reporting guidance may also help with counterfeit issues like the Potata campaign.",
+ region:"Asia Pacific (Bangladesh not named)",src:"ContentGrip",url:"https://www.contentgrip.com/tiktok-brand-safety-center-apac/"},
+{p:"tiktok",type:"Ads",status:"Live",date:"30 Oct",
+ title:"Q4 product roundup: search impression share, creative selection modes, CTA promos",
+ body:"TikTok's Q4 preview listed seven updates, including GMV Max Pro, Growth Autopilot, Search Ads impression share and top-position share, three modes for approving recommended creatives in Smart+, and promo CTAs on Web Traffic ads.",
+ us:"Impression share shows how often your search ads win. Creative selection modes let brands with strict approvals keep a sign-off step. Markets were not named.",
+ region:"Markets not stated",src:"Affect Group",url:"https://affectgroup.com/blog/tiktok-q4-2026-updates-gmv-max-pro-search-metrics-and-smart-creatives/"}
+];
+
+const WATCH = [
+ {d:"Around 24 Nov",p:"Google",t:"November core update expected to finish (up to 2 weeks from 10 Nov). Review SEO rankings after Google confirms it is done."},
+ {d:"Week of 1 Dec",p:"Google",t:"Demand Gen Display setting moves to ad groups; Display-only ad groups get paused. Check channel settings before then."},
+ {d:"Mid–late Dec",p:"Meta",t:"India's ASCI rules on labelling AI-made ads take effect (17 or 29 Dec reported). Relevant to Export India creatives."},
+ {d:"No date yet",p:"Meta",t:"Updated ad terms (AI creative liability clause). Paused; check for a new effective date."},
+ {d:"No date yet",p:"Meta",t:"EU Court of Justice ruling on whether data-funded services can be called free (case C-643/25). Affects EU export ad copy."},
+ {d:"23 Feb 2027",p:"Meta",t:"Marketing API v25.0 stops working. Any tool or script on v25 needs to move to v26/v27."},
+ {d:"Ongoing",p:"Google",t:"Hotel campaigns moving into Search campaigns for travel."}
+];
+/* ===== END DATA ===== */
+
+const PNAME={meta:"Meta",google:"Google",tiktok:"TikTok"};
+const COLOR={meta:"var(--meta)",google:"var(--google)",tiktok:"var(--tiktok)"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("stamp").innerHTML=`<b>${esc(EDITION.date)}</b><br>Refreshed ${esc(EDITION.refreshed)} Dhaka · ${esc(EDITION.window)}`;
+
+document.getElementById("leads").innerHTML=STORIES.filter(s=>s.lead).map(s=>`
+ <div class="lead" style="border-top:4px solid ${COLOR[s.p]}">
+  <div class="k">${PNAME[s.p]} · ${esc(s.type)} · ${esc(s.date)}</div>
+  <h3>${esc(s.title)}</h3>
+  <p>${s.body}</p>
+  <div class="us"><b>For us:</b> ${esc(s.us)}</div>
+  <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)} ↗</a>
+ </div>`).join("");
+
+let F={p:"all",t:"all"};
+try{const s=JSON.parse(localStorage.getItem("apd-filter")||"null");if(s&&s.p&&s.t)F=s;}catch(e){}
+
+function render(){
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",F[b.dataset.f]===b.dataset.v?"true":"false"));
+  const plats=F.p==="all"?["meta","google","tiktok"]:[F.p];
+  const cols=document.getElementById("cols");
+  cols.style.gridTemplateColumns=plats.length===1?"1fr":"";
+  let n=0;
+  cols.innerHTML=plats.map(p=>{
+    const items=STORIES.filter(s=>s.p===p&&!s.lead&&(F.t==="all"||s.type===F.t));
+    n+=items.length;
+    return `<div class="col ${p}"><h3><span class="dot" style="background:${COLOR[p]}"></span>${PNAME[p]}</h3>${
+      items.length?items.map(s=>`
+      <div class="card">
+        <div class="top"><span class="tag ${s.type==="Creative"?"creative":"type"}">${esc(s.type)}</span><span class="st ${esc(s.status)}">${esc(s.status)}</span><span class="date">${esc(s.date)}</span></div>
+        <h4>${esc(s.title)}</h4>
+        <p>${s.body}</p>
+        <div class="us"><b>For us:</b> ${esc(s.us)}</div>
+        <div class="region">Region: ${esc(s.region)}</div>
+        <div class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)} ↗</a></div>
+      </div>`).join(""):`<div class="empty">Nothing new in this view.</div>`}</div>`;
+  }).join("");
+  document.getElementById("count").textContent=`${n} more update${n===1?"":"s"} below the top three`;
+  try{localStorage.setItem("apd-filter",JSON.stringify(F));}catch(e){}
+}
+document.getElementById("bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;F[b.dataset.f]=b.dataset.v;render();});
+render();
+
+document.getElementById("watch").innerHTML=WATCH.map(w=>`<div><span class="d">${esc(w.d)}</span><span>${esc(w.p)}</span><span>${esc(w.t)}</span></div>`).join("");
+</script>
+</body>
+</html>
+
+</body></html>
